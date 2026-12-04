@@ -13,3 +13,9 @@ Chọn **Settings → Pages → Deploy from a branch → main / (root)**. Không
 - MetaTFT và Mobalytics là nguồn tham khảo cho hai bài cuối trận. Kiểm tra lại điều kiện trong game nếu bản vá thay đổi. Không tính các cơ chế đặc biệt của Collab, Sona hay nâng cấp cộng mốc.
 
 Thử các nút bàn mẫu để kiểm tra thứ tự chuyển bài.
+
+## Bố cục ghép nâng cao
+
+Trang chính dùng `planner.mjs` và `planner-core.mjs`: chọn Mở khóa Smeech, Thứ Hạng Tộc Hệ, Jazz hoặc Collab. Collab nhập thủ công các tướng có hệ trong trận. Nhập và sao chép mã Team Planner Mùa 19 (chỉ tướng, không có sao, đồ, hay vị trí). Mã tướng đối chiếu từ [PivotTFT](https://www.pivottft.com/builder/) và định dạng từ [Turny](https://docs.turny.gg/reference/card-data/tft). Bàn đã chọn chuyển qua `xoay-bai.html` để so với bài cuối trận. Bộ tìm có giới hạn, không bảo đảm liệt kê mọi nghiệm; thứ hạng kết quả dựa vào số hệ và ít thay tướng, không phải xếp hạng meta.
+
+Kiểm thử: `node --test engine.test.mjs planner.test.mjs`.

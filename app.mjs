@@ -20,8 +20,10 @@ const picklist=arr=>Array.isArray(arr)?[...new Set(arr.filter(id=>ids.includes(i
 let s=blank();
 try{const x=JSON.parse(localStorage.getItem('smeech-lab-v1'));if(x&&typeof x==='object'){Object.assign(s,x);s.board=picklist(s.board);s.bench=picklist(s.bench).filter(id=>!s.board.includes(id));s.excluded=picklist(s.excluded).filter(id=>!s.board.includes(id)&&!s.bench.includes(id));s.pins=picklist(s.pins).filter(id=>s.board.includes(id));s.level=[5,6,7,8,9,10].includes(s.level)?s.level:9;s.comp=builds[s.comp]?s.comp:'ap';}}
 catch{}
+const routeBoard=picklist((new URLSearchParams(location.search).get('board')||'').split(','));
+if(routeBoard.length&&size(routeBoard)<=10){s={...blank(),comp:routeBoard.includes('zeri')?'ad':'ap',board:routeBoard,level:Math.max(9,size(routeBoard)),parts:s.parts};}
 let mode='board',filter='all',picked=null,chosen=null,candidate=[],worker=null,run=0;
-const save=()=>{try{localStorage.setItem('smeech-lab-v1',JSON.stringify(s))}catch{}};
+const save=()=>{if(routeBoard.length)return;try{localStorage.setItem('smeech-lab-v1',JSON.stringify(s))}catch{}};
 const note=t=>{$('feedback').textContent=t};
 const star=id=>s.stars[id]||1;
 const badges=(total,all=false)=>{

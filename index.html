@@ -1,48 +1,24 @@
-<!doctype html><html lang="vi"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101019"><meta name="description" content="Tìm cách xoay bàn, kích 9 tộc hệ và mở Smeech trong ĐTCL Mùa 19.">
-<title>Smeech Lab · Ghép đội ĐTCL Mùa 19</title><link rel="stylesheet" href="./style.css">
-</head><body><header class="top"><div class="shell nav"><a class="brand" href="#top"><span class="logo">S</span> SMEECH LAB</a><span class="badge">MÙA 19 · 19.1B</span></div></header>
-<main class="shell" id="top">
-<section class="hero" aria-labelledby="title"><div class="heroart"></div><div class="herocontent"><p class="eyebrow"><span>✦</span> ĐẤU TRƯỜNG CHÂN LÝ / PRISMATIC TOUR</p>
-<h1 id="title">Mở khóa <em>Smeech</em></h1><p class="intro">Nhập bàn anh đang chơi. Tìm nước đổi ít tướng nhất để bật đủ 9 hệ, rồi xoay sang bài đánh thật.</p>
-<div class="badges"><span>7 vàng</span><span>Jazz · Đồ Tể</span><span>Cấp 9 + 9 hệ hợp lệ</span></div></div></section>
-<nav class="jump" aria-label="Trong trang"><a href="#ghep">Ghép mở khóa</a><a href="#xoay">Xoay cuối trận</a><a href="#trangbi">Ghép trang bị</a></nav>
-<section id="ghep" class="section">
-<div class="sectiontitle"><div><p class="eyebrow">01 / CÔNG CỤ</p><h2>Ghép bàn mở Smeech</h2></div><button type="button" id="clear">Xóa bàn</button></div>
-<div class="work">
-<div class="card inputcard"><div class="cardhead"><h3>Bàn của anh</h3><label>Cấp hiện tại <select id="level" aria-label="Cấp hiện tại"><option>5</option><option>6</option><option>7</option><option>8</option><option selected>9</option><option>10</option></select></label></div>
-<div id="samples" class="samples"></div><p id="samplehint" class="subtle"></p>
-<div id="boardStatus" class="meter" aria-live="polite"></div>
-<div id="field" class="formation"></div>
-<div id="bench" class="bench"></div><div id="excluded" class="bench"></div>
-<div id="ownTraits" class="traits"></div>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101116"><meta name="description" content="Ghép bàn mở Smeech, tìm đội đa tộc hệ, Jazz và Collab cho ĐTCL Mùa 19."><title>Smeech Lab · Ghép đội hình đa tộc hệ</title><link rel="stylesheet" href="./planner.css?v=2"></head>
+<body><header class="top"><a class="logo" href="./" aria-label="Smeech Lab">S</a><strong>SMEECH LAB</strong><nav><a href="./xoay-bai.html#xoay">Xoay bài</a><a href="./xoay-bai.html#trangbi">Ghép đồ</a><a class="reference" href="https://coachingtft.vn/tim-doi-hinh-smeech">Trang tham khảo</a></nav></header>
+<main>
+<div class="title"><div><div class="eyebrow">✧ &nbsp; SMEECH LAB · MÙA 19</div><h1>Ghép đội hình đa tộc hệ</h1></div>
+<div class="seg switches" aria-label="Chế độ tìm"><button data-mode="smeech" aria-pressed="true"><img src="./smeech.webp" alt=""> Mở khóa Smeech</button><button data-mode="traits" aria-pressed="false"><span>◈</span> Thứ Hạng Tộc Hệ</button><button data-mode="jazz" aria-pressed="false"><span>♫</span> Jazz</button><button data-mode="collab" aria-pressed="false"><span>◇</span> Collab</button></div></div>
+<p id="modeHelp" class="hint"></p>
+<form id="setup" class="panel">
+<div class="import"><label for="code">▤ Dán đội hình</label><div><input id="code" autocomplete="off" placeholder="Dán mã Team Planner (02…TFTSet19) hoặc nhập Ahri, Leona, Lucian…"><button id="import" type="button">Dùng mã</button></div></div>
+<div id="pickers" class="pickerGrid"></div>
+<div class="controls">
+<section class="box"><h2>Giới hạn giá tướng</h2><div id="prices"></div></section>
+<section class="box"><h2>Yêu cầu đội hình</h2><div class="req" id="requirements"></div></section>
+<section class="box"><h2>Ấn đang cầm <small>tối đa 3 ấn</small></h2><div class="emblemGrid" id="emblems"></div></section>
 </div>
-<div class="card picker"><div class="cardhead"><h3>Chọn tướng</h3><span id="count" class="subtle"></span></div>
-<div class="seg" aria-label="Thao tác chọn tướng"><button data-mode="board" aria-pressed="true">Đang ra sân</button><button data-mode="bench" aria-pressed="false">Hàng chờ</button><button data-mode="excluded" aria-pressed="false">Không dùng</button></div>
-<label class="sr" for="query">Tìm tên tướng hoặc tộc hệ</label><input type="search" id="query" placeholder="Tìm Ahri, Jazz, Đồ Tể…" autocomplete="off">
-<div class="filters" id="costs" aria-label="Lọc theo giá"></div>
-<div id="roster" class="roster"></div></div>
-</div>
-<form id="options" class="card options"><div><label for="cap">Giá tối đa của tướng mới</label><select id="cap"><option value="5">5 vàng</option><option value="4">4 vàng</option><option value="3">3 vàng</option><option value="2">2 vàng</option><option value="1">1 vàng</option><option value="7">7 vàng</option></select></div>
-<label class="check"><input type="checkbox" id="owned"> Chỉ dùng tướng đang có</label>
-<label class="check"><input type="checkbox" id="locks"> Cho phép tướng chưa mở</label>
-<button class="primary" id="solve" type="submit">Ghép đội hình</button></form>
-<div id="feedback" role="status" class="subtle"></div>
-<div id="results"></div>
-</section>
-<section id="xoay" class="section"><div class="sectiontitle"><div><p class="eyebrow">02 / KẾ HOẠCH VÀO TRẬN</p><h2>Xoay sau khi mở</h2></div></div>
-<div class="card guide">
-<div class="seg" id="branches" aria-label="Chọn nhánh cuối trận"><button data-comp="ap" aria-pressed="true">Jazz Ahri</button><button data-comp="ad" aria-pressed="false">Jazz Zeri</button></div>
-<div id="comp"></div></div>
-<div class="timeline">
-<article class="card"><span>ĐẦU TRẬN</span><h3>Giữ máu trước</h3><p>Dùng bàn khỏe nhất. Zoe hoặc Ziggs giữ đồ phép cho Ahri. Với đồ đánh tay, chọn nhánh Zeri nếu đã có khung và giữ được máu.</p></article>
-<article class="card"><span>CẤP 8</span><h3>Roll nếu bàn yếu</h3><p>Nếu đang mất nhiều máu, nâng carry và tank trước, đừng cố lên 9 bằng bàn yếu. Với bài Ahri, giữ Lucian hoặc Bard và một tướng ghép hệ.</p></article>
-<article class="card"><span>CẤP 9</span><h3>Mở Smeech, rồi đổi lại</h3><p>Bật 9 hệ hợp lệ cùng lúc. Chờ trò chơi báo đã mở trước khi đổi bàn. Mua được Smeech rồi mới thay các quân ghép hệ bằng tướng đánh chính.</p></article>
-</div></section>
-<section id="trangbi" class="section"><div class="sectiontitle"><div><p class="eyebrow">03 / TRANG BỊ</p><h2>Ghép gì từ đồ đang có?</h2></div></div>
-<div class="card guide"><p class="subtle">Bấm vào mảnh anh đang cầm. Công cụ sẽ đánh dấu từng món ghép được từ số mảnh đó; ghép xong thì bấm dấu trừ. Các món có thể dùng chung nguyên liệu.</p><div id="parts" class="parts"></div><div id="items" class="itemgrid"></div></div></section>
-<footer><p>Công cụ tham khảo dành cho người chơi, không liên kết Riot Games. Dữ liệu ghi theo Mùa 19 / 19.1b (04/12/2026), không kéo số liệu trực tiếp. Gợi ý ưu tiên các thay đổi gần bàn hiện tại, không duyệt hết mọi cách ghép. Không tính Collab, tộc độc nhất, hệ Sona tự chọn hay hiệu ứng cộng mốc của lõi. Với trường hợp đó, xem bộ đếm trong game.</p><p><a href="https://coachingtft.vn/tim-doi-hinh-smeech">CoachingTFT · web tham khảo</a> · <a href="https://www.metatft.com/pro-comps">MetaTFT · bài đấu thủ</a> · <a href="https://www.metatft.com/team-builder/team_bd5525cc-0d8b-48a5-940f-b227da4f8c57">MetaTFT · cách mở</a> · <a href="https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/">Riot · ghi chú bản vá</a> · <a href="https://tft.ninja/sets/19/units">TFT Ninja · dữ liệu tướng</a> · <a href="https://www.tftclimb.com/en/tools/tft-trait-calculator">TFTClimb · bàn giá rẻ</a></p></footer>
-</main>
-<dialog id="settings"><div class="dialoghead"><h3 id="unitName"></h3><button id="close" type="button" aria-label="Đóng">×</button></div><p id="unitTraits" class="subtle"></p><label>Số sao <select id="stars"><option value="1">1★</option><option value="2">2★</option><option value="3">3★</option></select></label><label>Ấn đang đeo <select id="emblem"></select></label><label class="check"><input type="checkbox" id="pin"> Giữ tướng khi ghép đội</label><button id="remove" type="button">Đưa xuống hàng chờ</button></dialog>
-<script type="module" src="./app.mjs"></script></body></html>
+<div class="box jazz"><h2>Ép bật Jazz <small>chạm để chọn mốc 2, 3, 4 hoặc bỏ</small></h2><div><button id="jazz" type="button"><span>♫</span> Jazz</button><label id="collabOptions" hidden>Collab tối thiểu <select id="collabMin"><option value="3">3 tướng</option><option value="5">5 tướng</option></select></label><label class="owned"><input type="checkbox" id="owned"> Chỉ dùng tướng đã nhập</label></div></div>
+<div class="actions"><div id="levels" class="seg levels" aria-label="Cấp mục tiêu"></div><button type="button" id="reset" title="Xóa hết lựa chọn" aria-label="Xóa hết lựa chọn">↻</button><button type="submit" id="run" class="bright">⌕ &nbsp; Ghép đội hình</button></div>
+<div class="quick"><button type="button" data-example="ahri8">Thử mẫu Ahri cấp 8</button><button type="button" data-example="cheap">Thử bàn mở bằng tướng rẻ</button></div>
+</form>
+<p class="legend"><span>Không tính hệ độc nhất; chỉ tính Collab trong chế độ Collab.</span> <b class="tag T">T</b> Tank <b class="tag D">D</b> Dame <b class="tag F">F</b> Đấu sĩ <b class="tag C">C</b> Tướng gánh</p>
+<div id="summary" class="summary" role="status" aria-live="polite"></div>
+<section id="results" aria-label="Đội hình tìm được" class="results"></section>
+<footer>Smeech Lab · Dữ liệu tướng mùa 19 / 19.1b · Không liên kết với Riot Games hay CoachingTFT. <a href="./xoay-bai.html#xoay">Xem cách xoay sau khi mở</a>.</footer>
+</main><dialog id="pickerDialog"><div class="dialogHead"><h2 id="pickerName"></h2><button type="button" id="closePicker" aria-label="Đóng">×</button></div><input id="unitSearch" autocomplete="off" placeholder="Tìm tên tướng hoặc tộc hệ" aria-label="Tìm tên tướng hoặc tộc hệ"><div id="units"></div><div class="dialogFoot"><span id="pickerCount"></span><button type="button" id="donePicker" class="bright">Xong</button></div></dialog>
+<script type="module" src="./planner.mjs?v=2"></script></body></html>
