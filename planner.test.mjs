@@ -1,7 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {seeds,units,size} from './engine.mjs';
+import {seeds,units,size,active,totals} from './engine.mjs';
 import {search,stats,role,encodeLineup,parseLineup} from './planner-core.mjs';
+import {pivotHref,readPivot} from './pivot-link.mjs';
 test('Smeech default from empty returns twelve complete legal boards',()=>{
  const x=search();
  assert.equal(x.results.length,12);
@@ -49,4 +50,36 @@ test('Import names and Riot code with verified independent example',()=>{
  assert.match(parseLineup(encodeLineup(ids).replace('19','18')).error,/mùa 18/);
  assert.match(parseLineup('020000000TFTSet19').error,/Team Planner/);
  for(const id of Object.keys(units))assert.deepEqual(parseLineup(encodeLineup([id])).ids,[id]);
+});
+
+test('Pivot link preserves the ninth trait from Leona’s second star',()=>{
+ const board=['lulu','leona','galio','k-sante','garen','swain','mel','lucian','neeko'];
+ const r=search({pins:board,level:9,kda:1,stars:{leona:2},tank:0,dame:0}).results[0];
+ assert.equal(r.traits.length,9);
+ const link=new URL(pivotHref(r.board,9,{leona:2},r.assigned),'https://example.com/');
+ const route=readPivot(link.search);
+ assert.deepEqual(route.board,r.board);
+ assert.deepEqual(route.stars,{leona:2});
+ assert.deepEqual(active(totals(route.board,route.stars,route.emblems)),r.traits);
+ const old=readPivot('?board='+board.join(','));
+ assert.equal(active(totals(old.board,old.stars,old.emblems)).length,8);
+});
+
+test('Pivot link preserves each assigned emblem, effective stars and the selected level',()=>{
+ const board=['ahri','mel','k-sante','neeko','leona'];
+ const r=stats(board,{emblems:['jazz','arcanist','k-da'],kda:2,stars:{leona:3}});
+ const stars=Object.fromEntries(board.map(id=>[id,id==='leona'?3:2]));
+ const link=new URL(pivotHref(board,7,stars,r.emblems),'https://example.com/');
+ const route=readPivot(link.search);
+ assert.deepEqual(route,{board,level:7,stars,emblems:r.emblems});
+ assert.deepEqual(totals(route.board,route.stars,route.emblems),r.t);
+ assert.notDeepEqual(totals(route.board,route.stars),r.t);
+ assert.deepEqual(parseLineup(encodeLineup(board)).ids,board);
+});
+
+test('Pivot link validates board, star levels, emblem eligibility and capacity',()=>{
+ const route=readPivot('?board=ahri,leona,leona,swain,galio,garen,__proto__&level=4&star=leona:9&star=ahri:3&star=mel:2&emblem=ahri:k-da&emblem=leona:jazz&emblem=swain:k-da&emblem=garen:arcanist&emblem=galio:rock');
+ assert.deepEqual(route,{board:['ahri','leona','swain','galio','garen'],level:9,stars:{ahri:3},emblems:{leona:'jazz',swain:'k-da',garen:'arcanist'}});
+ assert.equal(readPivot('?board=akali-k-da,akali-true-damage'),null);
+ assert.equal(readPivot('?board=__proto__'),null);
 });

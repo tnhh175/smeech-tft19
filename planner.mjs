@@ -1,5 +1,6 @@
 import {units,traits,possibleEmblems,seeds,size,names} from './engine.mjs';
 import {role,parseLineup,encodeLineup} from './planner-core.mjs';
+import {pivotHref} from './pivot-link.mjs';
 const $=id=>document.getElementById(id);
 const keys=Object.keys(units);
 const h=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -72,7 +73,8 @@ function renderResults(data){
    return `<div class="unit" data-cost="${cost}" title="${h(name+(r.assigned[id]?' · Ấn '+shownName(r.assigned[id]):''))}">${pic(id)}<b class="tag ${rr}">${rr}</b>${lock?'<b class="lock" title="Cần mở khóa">◈</b>':''}<span class="name">${h(name)}</span></div>`;
   }).join('');
   const t=r.traits.map(k=>`<span>${icon(k)}<strong>${k==='collab'?r.collab:r.counts[k]}${k==='k-da'?'★':''}</strong> ${h(shownName(k))}</span>`).join('');
-  const route='./xoay-bai.html?board='+encodeURIComponent(r.board.join(','))+'#xoay';
+  const stars=Object.fromEntries(r.board.map(id=>[id,s.stars[id]??s.kda]));
+  const route=h(pivotHref(r.board,data.goal,stars,r.assigned));
   const holder=Object.entries(r.assigned).map(([id,k])=>h(units[id][0]+' → '+shownName(k))).join(' · ');
   return `<article class="team ${near?'near':''}"><div class="teamHead"><span class="idx">#${i+1}</span><span class="total">${r.traits.length} hệ</span>${!near&&s.mode==='smeech'?'<span class="chip ok">Đủ điều kiện Smeech</span>':''}<span class="chip">${r.tank} tank</span><span class="chip">${r.dame} dame</span><span class="chip">${r.gold} vàng</span>${r.locked?'<span class="chip">◈ '+r.locked+' cần mở</span>':''}<button class="copy" type="button" data-copy="${i}">▤ Copy mã</button></div><div class="portraits">${icons}</div><div class="traitPills">${t}</div><details><summary>Chi tiết đội &amp; cách xoay</summary>${s.base.length?`<p><b>Rút:</b> ${h(names(r.out))||'Không cần'} · <b>Thêm:</b> ${h(names(r.add))||'Không cần'}</p>`:''}${holder?`<p><b>Gắn ấn:</b> ${holder}</p>`:''}<p><a href="${route}">So với bài cuối trận</a></p><p><label>Mã Team Planner <input aria-label="Mã Team Planner" readonly value="${h(encodeLineup(r.board))}"></label></p></details></article>`;
  }).join('');
